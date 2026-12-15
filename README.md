@@ -28,6 +28,8 @@
   - 3D点群マップと`simple_fastlio_localization` を利用したリアルタイム自己位置推定を用いた自律走行
   - Nav2 (Navigation2) スタックと連携し、指定されたウェイポイントに沿った自律走行。
   - 単一マップ走行および複数マップを連続して走行するマルチマップナビゲーションに対応。
+  - 3D点群による障害物での停止。ウェイポイントの属性（`wait` / `pass_through` など）ごとに検出範囲を設定可能。
+  - 走行中の一時停止・再開・スキップ（RViz の Waypoint Start パネル、トピック）と、スタック・自己位置喪失からの自動復旧。
 
 - **ブラウザベースの統合GUI [`hokuyo_navigation2_gui`](https://github.com/hokuyo-rd-release/hokuyo_navigation2_gui)**:
   - **プロセス実行**: データ取得、マッピング、ナビゲーションの各プロセスをブラウザから起動。
@@ -35,11 +37,12 @@
   - **高機能エディタ**:
     - **Map Viewer**: 3D/2Dマップとウェイポイントを視覚化し、GUI上で直感的にウェイポイントを編集（追加、移動、回転、属性変更）。
     - **CSV Editor**: マルチマップ走行シナリオをテーブル形式で簡単に編集。
+    - **障害物検出設定**: 属性ごとの障害物の検出範囲をブラウザ上で設定。
 
 ## 使い方
 
-[hokuyo_navigation2 ユーザーマニュアル](doc/hokuyo_navigation2_users_manual/hokuyo_navigation2_usersmanual_v1.0.1.pdf) ドキュメントバージョン 1.0.1 を公開しました。
-本ドキュメントバージョンで説明する hokuyo_navigation2 のソフトウェアバージョンは 1.0.0 となります。説明内容は以下の手順です。
+[hokuyo_navigation2 ユーザーマニュアル](https://github.com/Hokuyo-aut/hokuyo_navigation2/releases/download/v1.1.0/hokuyo_navigation2_usersmanual_v1.1.0.pdf) ドキュメントバージョン 1.1.0 を公開しました。
+本ドキュメントバージョンで説明する hokuyo_navigation2 のソフトウェアバージョンは 1.1.0 となります。説明内容は以下の手順です。
 
 1. システム構成
 2. 環境構築
@@ -50,8 +53,9 @@
 7. 経路設計
 8. 2D地図への変換
 9. 自律走行
-10. ファイル管理とデータ変換ツール
-11. トラブルシューティング
+10. 障害物での停止と検出設定
+11. ファイル管理とデータ変換ツール
+12. トラブルシューティング
 
 ## セットアップ
 
